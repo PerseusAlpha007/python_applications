@@ -27,4 +27,5 @@ b2.grid(row=1,column=1,padx=20,pady=20)
 
 b3=Button(main_window,text="Purchase Order",font=("Times New Roman",16,"bold"),command=purchase_order_entry_form)
 b3.grid(row=1,column=2,padx=20,pady=20)
+
 main_window.mainloop()

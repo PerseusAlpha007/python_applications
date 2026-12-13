@@ -17,6 +17,12 @@ def product_entry():
     product_price=Entry(product_window,font=("Times New Roman",16))
     product_price.grid(row=2,column=1,padx=10,pady=10,sticky=W)
 
+    l14=Label(product_window,text="Product Category: ",font=("Times New Roman",16,"bold"))
+    l14.grid(row=3,column=0,sticky=W)
+    product_price=Entry(product_window,font=("Times New Roman",16))
+    product_price.grid(row=3,column=1,padx=10,pady=10,sticky=W)
+
     b11=Button(product_window,text="Submit",font=("Times New Roman",16,"bold"))
-    b11.grid(row=3,column=0,padx=10,pady=10,columnspan=2)
+    b11.grid(row=4,column=0,padx=10,pady=10,columnspan=2)
+    
     product_window.mainloop()

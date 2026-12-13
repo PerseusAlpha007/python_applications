@@ -23,8 +23,13 @@ def supplier_entry():
     Supplier_Email=Entry(supplier_window,font=("Times New Roman",16))
     Supplier_Email.grid(row=3,column=1,padx=10,pady=10,sticky=W)
 
+    l25=Label(supplier_window,text="transport Info: ",font=("Times New Roman",16,"bold"))
+    l25.grid(row=4,column=0,sticky=W)
+    Transport_info=Entry(supplier_window,font=("Times New Roman",16))
+    Transport_info.grid(row=4,column=1,padx=10,pady=10,sticky=W)
+
     b21=Button(supplier_window,text="Submit",font=("Times New Roman",16,"bold"))
-    b21.grid(row=4,column=0,padx=10,pady=10,columnspan=2)
+    b21.grid(row=5,column=0,padx=10,pady=10,columnspan=2)
 
 
 
