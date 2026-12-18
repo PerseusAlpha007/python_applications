@@ -5,6 +5,7 @@ from purchase_order_entry import *
 from product_list import *
 from supplier_list import *
 from purchase_order_list import *
+from customer_entry import *
 
 #Entry Fuctions
 
@@ -17,6 +18,9 @@ def supplier_entry_form():
 def purchase_order_entry_form():
     purchase_order_entry()
 
+def customer_entry_form():
+    customer_entry()
+
 #Display Functions
 def product_list_display():
     product_list()
@@ -27,7 +31,8 @@ def supplier_list_display():
 def purchase_order_list_display():
     purchase_list()
 
-
+def customer_list_display():
+    pass
 
 main_window=Tk()
 
@@ -50,6 +55,9 @@ b2.grid(row=3,column=0,padx=20,pady=20)
 b3=Button(main_window,text="Purchase Order",font=("Times New Roman",16,"bold"),command=purchase_order_entry_form)
 b3.grid(row=4,column=0,padx=20,pady=20)
 
+b8=Button(main_window,text="Customer Entry",font=("Times New Roman",16,"bold"),command=customer_entry_form)
+b8.grid(row=5,column=0,padx=20,pady=20)
+
 #Display Buttons
 
 l3=Label(main_window,text="Diplay Lists",font=("Times New Roman",20,"bold"))
@@ -64,5 +72,7 @@ b5.grid(row=3,column=1,padx=20,pady=20)
 b6=Button(main_window,text="Purchase Record",font=("Times New Roman",16,"bold"),command=purchase_order_list_display)
 b6.grid(row=4,column=1,padx=20,pady=20)
 
+b7=Button(main_window,text="Customer Records",font=("Times New Roman",16,"bold"),command=customer_list_display)
+b7.grid(row=5,column=1,padx=20,pady=20)
 
 main_window.mainloop()

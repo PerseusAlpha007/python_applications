@@ -31,8 +31,4 @@ def supplier_entry():
     b21=Button(supplier_window,text="Submit",font=("Times New Roman",16,"bold"))
     b21.grid(row=5,column=0,padx=10,pady=10,columnspan=2)
 
-
-
-
-
     supplier_window.mainloop()
