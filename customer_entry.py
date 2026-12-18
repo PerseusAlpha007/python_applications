@@ -25,7 +25,7 @@ def customer_entry():
     total_bill=Entry(customer_window,font=("Times New Roman",16))
     total_bill.grid(row=3,column=1,padx=10,pady=10,sticky=W)
 
-    #bButton
+    #Button
 
     b41=Button(customer_window,text="Submit",font=("Times new roman",16,"bold"))
     b41.grid(row=4,column=0,padx=10,pady=10,columnspan=2)
