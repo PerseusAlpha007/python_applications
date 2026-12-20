@@ -1,6 +1,12 @@
 from tkinter import *
 
 def product_entry():
+
+    def submit_product():
+        pro_name=product_name.get().strip()
+        pro_price=product_price.get().strip()
+        
+
     product_window=Tk()
     product_window.title("Product Entry Form")
 
@@ -19,10 +25,16 @@ def product_entry():
 
     l14=Label(product_window,text="Product Category: ",font=("Times New Roman",16,"bold"))
     l14.grid(row=3,column=0,sticky=W)
-    product_price=Entry(product_window,font=("Times New Roman",16))
-    product_price.grid(row=3,column=1,padx=10,pady=10,sticky=W)
+    product_category=Entry(product_window,font=("Times New Roman",16))
+    product_category.grid(row=3,column=1,padx=10,pady=10,sticky=W)
+
+    l15=Label(product_window,text="Product Category: ",font=("Times New Roman",16,"bold"))
+    l15.grid(row=4,column=0,sticky=W)
+    product_description=Entry(product_window,font=("Times New Roman",16))
+    product_description.grid(row=4,column=1,padx=10,pady=10,sticky=W)
+
 
     b11=Button(product_window,text="Submit",font=("Times New Roman",16,"bold"))
-    b11.grid(row=4,column=0,padx=10,pady=10,columnspan=2)
+    b11.grid(row=5,column=0,padx=10,pady=10,columnspan=2)
     
     product_window.mainloop()

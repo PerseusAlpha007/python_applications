@@ -1,6 +1,40 @@
 from tkinter import *
+from db_script import conn
+from tkinter import messagebox
 
 def supplier_entry():
+
+    def submit_supplier():
+        supp_name=supplier_name.get().strip()
+        supp_gstin=supplier_gstin.get().strip()
+        supp_contact=supplier_contact.get().strip()
+        supp_email=supplier_email.get().strip()
+        trans_info=transport_info.get().strip()
+
+        if len(supp_name)==0 or len(supp_gstin)==0 or len(supp_contact)==0 or len(supp_email)==0 or len(trans_info)==0:
+            messagebox.showwarning("Warning!","All fields are compulsary")
+        else:
+            mycursor=conn.cursor()
+            insert='''
+                INSERT INTO ff1_supplier_info(supplier_name,supplier_gstin,supplier_contact,supplier_Email,transport_name)
+                VALUES(%s,%s,%s,%s,%s)
+            '''
+            supp_entry=(supp_name,supp_gstin,supp_contact,supp_email,trans_info)
+            mycursor.execute(insert,supp_entry)
+            conn.commit()
+
+            mycursor.execute("SELECT * FROM ff1_supplier_info")
+            for i in mycursor.fetchall():
+                print(i)
+            supplier_name.delete(0,END)
+            supplier_gstin.delete(0,END)
+            supplier_contact.delete(0,END)
+            supplier_email.delete(0,END)
+            transport_info.delete(0,END)
+
+            messagebox.showinfo("Info","New record Added.")
+
+
     supplier_window=Tk()
 
     supplier_window.title("Supplier Entry Form")
@@ -15,20 +49,25 @@ def supplier_entry():
 
     l23=Label(supplier_window,text="Supplier Contact No: ",font=("Times New Roman",16,"bold"))
     l23.grid(row=2,column=0,sticky=W)
-    Supplier_contact=Entry(supplier_window,font=("Times New Roman",16))
-    Supplier_contact.grid(row=2,column=1,padx=10,pady=10,sticky=W)
+    supplier_contact=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_contact.grid(row=2,column=1,padx=10,pady=10,sticky=W)
 
     l24=Label(supplier_window,text="Supplier Email: ",font=("Times New Roman",16,"bold"))
     l24.grid(row=3,column=0,sticky=W)
-    Supplier_Email=Entry(supplier_window,font=("Times New Roman",16))
-    Supplier_Email.grid(row=3,column=1,padx=10,pady=10,sticky=W)
+    supplier_email=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_email.grid(row=3,column=1,padx=10,pady=10,sticky=W)
 
-    l25=Label(supplier_window,text="transport Info: ",font=("Times New Roman",16,"bold"))
+    l25=Label(supplier_window,text="Supplier GSTIN: ",font=("Times New Roman",16,"bold"))
     l25.grid(row=4,column=0,sticky=W)
-    Transport_info=Entry(supplier_window,font=("Times New Roman",16))
-    Transport_info.grid(row=4,column=1,padx=10,pady=10,sticky=W)
+    supplier_gstin=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_gstin.grid(row=4,column=1,padx=10,pady=10,sticky=W)
 
-    b21=Button(supplier_window,text="Submit",font=("Times New Roman",16,"bold"))
-    b21.grid(row=5,column=0,padx=10,pady=10,columnspan=2)
+    l26=Label(supplier_window,text="Transport Info: ",font=("Times New Roman",16,"bold"))
+    l26.grid(row=5,column=0,sticky=W)
+    transport_info=Entry(supplier_window,font=("Times New Roman",16))
+    transport_info.grid(row=5,column=1,padx=10,pady=10,sticky=W)
+
+    b21=Button(supplier_window,text="Submit",font=("Times New Roman",16,"bold"),command=submit_supplier)
+    b21.grid(row=6,column=0,padx=10,pady=10,columnspan=2,)
 
     supplier_window.mainloop()

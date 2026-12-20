@@ -70,8 +70,8 @@ iq2='''
 '''
 p1=("Zara Z1975 Cropped Denim Jacket", "Outerwear", "Cropped denim jacket with buttoned front and chest patch pockets", 2550.00)
 p2=("Zara Mini Shirt Dress", "Dresses", "Collared mini shirt dress with long sleeves and front button fastening", 4350.00)
-mycursor.execute(iq2,p2)
-conn.commit()
+# mycursor.execute(iq2,p2)
+# conn.commit()
 
 alq1='''
     ALTER TABLE ff1_product_info CHANGE COLUMN product_discription product_description VARCHAR(225) NOT NULL 
@@ -84,14 +84,9 @@ alq2='''
 # for i in mycursor.fetchall():
 #     print(i)
 
-mycursor.execute("SELECT * FROM ff1_product_info")
-for i in mycursor.fetchall():
-    print(i)
-
-
-
-
-
+# mycursor.execute("SELECT * FROM ff1_product_info")
+# for i in mycursor.fetchall():
+#     print(i)
 
 purchase_order='''
     CREATE TABLE IF NOT EXISTS ff1_purchase_order_info(
