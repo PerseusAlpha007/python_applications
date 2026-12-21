@@ -32,7 +32,7 @@ def supplier_entry():
             supplier_email.delete(0,END)
             transport_info.delete(0,END)
 
-            messagebox.showinfo("Info","New record Added.")
+            messagebox.showinfo("Supplier Entry","New Record Added.")
 
 
     supplier_window=Tk()

@@ -99,18 +99,29 @@ purchase_order='''
     FOREIGN KEY (product_id) REFERENCES ff1_product_info(product_id)
     )AUTO_INCREMENT=30000;
 '''
-customer='''
-
-    CREATE TABLE IFNOT EXISTS ff1_customer_info(
-    customer_id INT PRIMART KEY AUTO_INCREMENT,
-    customer_name VARCHAR(50) NOT NULL,
-    gender VARCAHR(10) CHECK(gender IN ('Male','Female','Prefer not to say')),
-    customer_contact VARCHAR(15),
-    customer_city VARCAHR(50) NOT NULL
-    )AUTO_INCREMENT=20000;
+customer = '''
+    CREATE TABLE IF NOT EXISTS ff1_customer_info(
+        customer_id INT PRIMARY KEY AUTO_INCREMENT,
+        customer_name VARCHAR(50) NOT NULL,
+        gender VARCHAR(20) CHECK (gender IN ('Male','Female','Prefer not to say')),
+        customer_contact VARCHAR(15),
+        customer_city VARCHAR(50) NOT NULL
+    ) AUTO_INCREMENT=20000;
 '''
 
+# mycursor.execute(customer)
+# mycursor.execute("DESCRIBE ff1_customer_info")
+# for c in mycursor.fetchall():
+#     print(c)
 
-
-
+iq3='''
+    INSERT INTO ff1_customer_info(customer_name,gender,customer_contact,customer_city)
+    VALUES(%s,%s,%s,%s)
+'''
+c1=('Aarav Sharma', 'Male', '9876543210', 'Mumbai')
+# mycursor.executemany(iq3,c1)
+conn.commit()
+# mycursor.execute("SELECT * FROM ff1_customer_info")
+# for c in mycursor.fetchall():
+#     print(c)
 
