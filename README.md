@@ -2,4 +2,4 @@
 Applications using python programming language.
 In this project I am creating aa Ecommarce Application.
 The name Of my shop is Fashion frenzy.
-
+The products of my shop are cloths from different brands like ZARA , H&M ,Ralf Laurn etc.
