@@ -6,6 +6,7 @@ from product_list import *
 from supplier_list import *
 from purchase_order_list import *
 from customer_entry import *
+from customer_list import *
 
 #Entry Fuctions
 
@@ -32,12 +33,14 @@ def purchase_order_list_display():
     purchase_list()
 
 def customer_list_display():
-    pass
+    customer_list()
 
 main_window=Tk()
 
 main_window.title("Fashion Frenzy Management")
+main_window.geometry("890x720+230+18")
 
+main_window.overrideredirect()
 l1=Label(main_window,text="Fashion Frenzy",font=("Times New Roman",24,"bold"))
 l1.grid(row=0,column=0,columnspan=3,padx=20,pady=20)
 
@@ -46,7 +49,7 @@ l1.grid(row=0,column=0,columnspan=3,padx=20,pady=20)
 l2=Label(main_window,text="Entry Forms",font=("Times New Roman",20,"bold"))
 l2.grid(row=1,column=0)
 
-b1=Button(main_window,text="Product Entry",font=("Times New Roman",16,"bold"),command=product_entry_form)
+b1=Button(main_window,text="Product Entry",font=("Times New Roman",16,"bold"),command=product_entry_form,)
 b1.grid(row=2,column=0,padx=20,pady=20)
 
 b2=Button(main_window,text="Supplier Entry",font=("Times New Roman",16,"bold"),command=supplier_entry_form)
