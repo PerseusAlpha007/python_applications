@@ -38,36 +38,45 @@ def supplier_entry():
     supplier_window=Tk()
 
     supplier_window.title("Supplier Entry Form")
+    supplier_window.geometry("890x720+230+5")
+    supplier_window.overrideredirect(True)
 
-    l21=Label(supplier_window,text="Supplier Entry Form",fon=("Times New Roman",24,"bold"))
+    supp_window=Frame(supplier_window)
+    supp_window.place(relx=0.5,rely=0.5,anchor=CENTER)
+
+
+    l21=Label(supp_window,text="Supplier Entry Form",fon=("Times New Roman",24,"bold"))
     l21.grid(row=0,column=0,padx=20,pady=20,columnspan=2)
 
-    l22=Label(supplier_window,text="Supplier Name: ",font=("Times New Roman",16,"bold"))
+    l22=Label(supp_window,text="Supplier Name: ",font=("Times New Roman",16,"bold"))
     l22.grid(row=1,column=0,sticky=W)
-    supplier_name=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_name=Entry(supp_window,font=("Times New Roman",16))
     supplier_name.grid(row=1,column=1,padx=10,pady=10,sticky=W)
 
-    l23=Label(supplier_window,text="Supplier Contact No: ",font=("Times New Roman",16,"bold"))
+    l23=Label(supp_window,text="Supplier Contact No: ",font=("Times New Roman",16,"bold"))
     l23.grid(row=2,column=0,sticky=W)
-    supplier_contact=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_contact=Entry(supp_window,font=("Times New Roman",16))
     supplier_contact.grid(row=2,column=1,padx=10,pady=10,sticky=W)
 
-    l24=Label(supplier_window,text="Supplier Email: ",font=("Times New Roman",16,"bold"))
+    l24=Label(supp_window,text="Supplier Email: ",font=("Times New Roman",16,"bold"))
     l24.grid(row=3,column=0,sticky=W)
-    supplier_email=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_email=Entry(supp_window,font=("Times New Roman",16))
     supplier_email.grid(row=3,column=1,padx=10,pady=10,sticky=W)
 
-    l25=Label(supplier_window,text="Supplier GSTIN: ",font=("Times New Roman",16,"bold"))
+    l25=Label(supp_window,text="Supplier GSTIN: ",font=("Times New Roman",16,"bold"))
     l25.grid(row=4,column=0,sticky=W)
-    supplier_gstin=Entry(supplier_window,font=("Times New Roman",16))
+    supplier_gstin=Entry(supp_window,font=("Times New Roman",16))
     supplier_gstin.grid(row=4,column=1,padx=10,pady=10,sticky=W)
 
-    l26=Label(supplier_window,text="Transport Info: ",font=("Times New Roman",16,"bold"))
+    l26=Label(supp_window,text="Transport Info: ",font=("Times New Roman",16,"bold"))
     l26.grid(row=5,column=0,sticky=W)
-    transport_info=Entry(supplier_window,font=("Times New Roman",16))
+    transport_info=Entry(supp_window,font=("Times New Roman",16))
     transport_info.grid(row=5,column=1,padx=10,pady=10,sticky=W)
 
-    b21=Button(supplier_window,text="Submit",font=("Times New Roman",16,"bold"),command=submit_supplier)
-    b21.grid(row=6,column=0,padx=10,pady=10,columnspan=2,)
+    b21=Button(supp_window,text="Submit",font=("Times New Roman",20,"bold"),command=submit_supplier)
+    b21.grid(row=6,column=0,padx=10,pady=10)
 
-    supplier_window.mainloop()
+    b22=Button(supp_window,text="Back",font=("Times New Roman",20,"bold"),command=supplier_window.destroy)
+    b22.grid(row=6,column=1,padx=10,pady=10)
+
+    supp_window.mainloop()

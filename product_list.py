@@ -4,14 +4,18 @@ from db_script import conn
 
 def product_list():
     pro_list=Tk()
-
     pro_list.title("Product Recods")
+    pro_list.geometry("890x720+230+5")
+    pro_list.overrideredirect(True)
 
-    l=Label(pro_list,text="Product Records",font=("Times New Roman",24,"bold"))
+    p_list=Frame(pro_list)
+    p_list.place(relx=0.5,rely=0.5,anchor=CENTER)
+
+    l=Label(p_list,text="Product Records",font=("Times New Roman",24,"bold"))
     l.grid(row=0,column=0,columnspan=2,padx=10,pady=10)
 
     mycols=["product_id","product_name","pro_category","pro_description","product_price"]
-    tree2=ttk.Treeview(pro_list,columns=mycols,show="headings",height=5)
+    tree2=ttk.Treeview(p_list,columns=mycols,show="headings",height=5)
 
     # create column
     tree2.column("product_id",anchor=CENTER,width=80)
@@ -34,7 +38,7 @@ def product_list():
     for p in mycursor.fetchall():
         tree2.insert("",END,values=p)
 
-    b=Button(pro_list,text="Exit",font=("Times New Roman",20,"bold"),command=pro_list.destroy,bg="Maroon")
+    b=Button(p_list,text="Exit",font=("Times New Roman",20,"bold"),command=pro_list.destroy,bg="Maroon")
     b.grid(row=2,column=0,columnspan=2,padx=10,pady=10)
 
-    pro_list.mainloop()
+    p_list.mainloop()
