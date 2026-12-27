@@ -5,4 +5,5 @@ The name Of my shop is Fashion frenzy.
 The products of my shop are cloths from different brands like ZARA , H&M ,Ralf Laurn etc.
 
 In this there are multiple buttons.
+All leading to a new window.
 
