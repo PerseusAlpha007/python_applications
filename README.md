@@ -6,4 +6,6 @@ The products of my shop are cloths from different brands like ZARA , H&M ,Ralf L
 
 In this there are multiple buttons.
 All leading to a new window.
+In this application there is a main Window named as main_scerrn.py.
+
 
