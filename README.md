@@ -8,5 +8,6 @@ In this there are multiple buttons.
 All leading to a new window.
 In this application there is a main Window named as main_scerrn.py.
 In this file there are 8 and more buttons.
+product entry,product record,customer entry,customer record,supplier entry,supplier record etc.
 
 
