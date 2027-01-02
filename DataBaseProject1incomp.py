@@ -67,6 +67,6 @@ sales='''
     product_id INT,
     customer_id INT,
     sale_qty,
-    sale_date TIMESTAMP DEFAULT CURRENT TIMESTAMP
-    )
+    sale_date 
+    )TIMESTAMP DEFAULT CURRENT TIMESTAMP
 '''

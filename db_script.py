@@ -88,17 +88,7 @@ alq2='''
 # for i in mycursor.fetchall():
 #     print(i)
 
-purchase_order='''
-    CREATE TABLE IF NOT EXISTS ff1_purchase_order_info(
-    purchase_id INT PRIMARY_KEY AUTO_INCREMENT,
-    supplier_id INT,
-    product_id INT,
-    purchase_qty DECIMAL(15,2) NOT NULL,
-    purchase_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (supplier_id) REFERENCES ff1_suplier_info(supplier_id) 
-    FOREIGN KEY (product_id) REFERENCES ff1_product_info(product_id)
-    )AUTO_INCREMENT=30000;
-'''
+
 customer = '''
     CREATE TABLE IF NOT EXISTS ff1_customer_info(
         customer_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -124,4 +114,37 @@ conn.commit()
 # mycursor.execute("SELECT * FROM ff1_customer_info")
 # for c in mycursor.fetchall():
 #     print(c)
+
+purchase_order='''
+    CREATE TABLE IF NOT EXISTS ff1_purchase_order_info(
+    purchase_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(150) NOT NULL,
+    product_price DECIMAL(15,2) NOT NULL,
+    purchase_qty INT,
+    supplier_name VARCHAR(100),
+    total_ammount DECIMAL(15, 2) GENERATED ALWAYS AS (product_price * purchase_qty) STORED,
+    purchase_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )AUTO_INCREMENT=30000;
+'''
+# mycursor.execute(purchase_order)
+# mycursor.execute("DESCRIBE ff1_purchase_order_info")
+# for o in mycursor.fetchall():
+#     print(o)
+
+iq4 = (
+    '''
+        INSERT INTO ff1_purchase_order_info(product_name,product_price,purchase_qty,supplier_name)
+        VALUES(%s,%s,%s,%s)
+'''
+)
+o = [('Zara Slim Fit Cotton Shirt', 2990.00, 15, 'TATA Logistics'),
+    ('United Colors of Benetton Polo T-Shirt', 1799.00, 25, 'Delhivery B2B'),
+    ('Levi''s 511 Slim Fit Jeans', 3599.00, 20, 'Gati KWE'),
+    ('Allen Solly Formal Trousers', 2499.00, 18, 'Safexpress')]
+
+# mycursor.executemany(iq4,o)
+# conn.commit()
+# mycursor.execute("SELECT * FROM ff1_purchase_order_info")
+# for o in mycursor.fetchall():
+#     print(o)
 

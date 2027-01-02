@@ -38,7 +38,7 @@ def supplier_entry():
     supplier_window=Tk()
 
     supplier_window.title("Supplier Entry Form")
-    supplier_window.geometry("890x720+230+5")
+    supplier_window.geometry("890x720+220+5")
     supplier_window.overrideredirect(True)
 
     supp_window=Frame(supplier_window)

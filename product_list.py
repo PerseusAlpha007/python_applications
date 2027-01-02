@@ -5,7 +5,7 @@ from db_script import conn
 def product_list():
     pro_list=Tk()
     pro_list.title("Product Recods")
-    pro_list.geometry("890x720+230+5")
+    pro_list.geometry("890x720+220+5")
     pro_list.overrideredirect(True)
 
     p_list=Frame(pro_list)
